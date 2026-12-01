@@ -249,32 +249,6 @@ const FeaturedBlogsSection: React.FC<FeaturedBlogsSectionProps> = ({
           className="max-w-3xl mx-auto mb-12 md:mb-16"
           style={{ textAlign: "center" }}
         >
-          <div
-            className="inline-flex items-center gap-2 mb-5"
-            style={{
-              color: colors.accent,
-              fontSize: "11px",
-              fontWeight: 700,
-              letterSpacing: "2px",
-              textTransform: "uppercase",
-            }}
-          >
-            <span
-              style={{
-                width: "24px",
-                height: "1px",
-                backgroundColor: colors.accent,
-              }}
-            />
-            IDEAS QUE IMPULSAN
-            <span
-              style={{
-                width: "24px",
-                height: "1px",
-                backgroundColor: colors.accent,
-              }}
-            />
-          </div>
 
           {title && (
             <h2

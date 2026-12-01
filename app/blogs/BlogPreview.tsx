@@ -88,6 +88,28 @@ function renderBlock(block: BlogBlock, index: number) {
       borderRadius: block.style?.borderRadius,
       padding: block.style?.paddingBlock,
     };
+    
+    // Verificar si es una URL de YouTube (cualquier formato)
+    const isYouTube = block.url && (
+      block.url.includes('youtube.com') || 
+      block.url.includes('youtu.be')
+    );
+    
+    // Si es YouTube pero no está en formato embed, convertirlo
+    let youtubeEmbedUrl = block.url;
+    if (isYouTube && !block.url.includes('/embed/')) {
+      const videoIdMatch = block.url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([a-zA-Z0-9_-]+)/);
+      if (videoIdMatch) {
+        youtubeEmbedUrl = `https://www.youtube.com/embed/${videoIdMatch[1]}`;
+      }
+    }
+    
+    // Agregar parámetros para evitar bloqueos de YouTube
+    if (isYouTube) {
+      const separator = youtubeEmbedUrl.includes('?') ? '&' : '?';
+      youtubeEmbedUrl += `${separator}rel=0&modestbranding=1`;
+    }
+    
     return (
       <figure
         key={block.id || index}
@@ -96,13 +118,27 @@ function renderBlock(block: BlogBlock, index: number) {
       >
         {block.url && (
           <div className="w-full rounded-lg shadow-md overflow-hidden">
-            <video
-              src={block.url}
-              controls
-              className="w-full"
-              style={{ maxHeight: '600px', objectFit: 'contain' }}
-              preload="metadata"
-            />
+            {isYouTube ? (
+              // YouTube embed
+              <div className="relative" style={{ paddingBottom: '56.25%' }}>
+                <iframe
+                  src={youtubeEmbedUrl}
+                  title="Video de YouTube"
+                  className="absolute top-0 left-0 w-full h-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              </div>
+            ) : (
+              // Video normal
+              <video
+                src={block.url}
+                controls
+                className="w-full"
+                style={{ maxHeight: '600px', objectFit: 'contain' }}
+                preload="metadata"
+              />
+            )}
           </div>
         )}
         {block.caption && (
